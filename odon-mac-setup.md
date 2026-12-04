@@ -104,7 +104,7 @@ Holding LOWER + RAISE turns on the `_LAUNCH` layer, using QMK's
 | `C` | Visual Studio Code |
 | `V` | Cisco Secure Client |
 | `N` | Notion |
-| `M` | Mail |
+| `M` | Microsoft Outlook |
 
 The key mapping lives in two files that must stay in sync:
 
