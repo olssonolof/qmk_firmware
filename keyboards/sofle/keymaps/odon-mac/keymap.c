@@ -124,13 +124,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                        _______, _______, _______, _______, _______,       _______, _______, _______, _______, _______
 ),
 /* LAUNCH (hold LOWER + RAISE)
- * App keys send Hyper (Cmd+Ctrl+Opt+Shift) + key; hammerspoon/init.lua maps them to apps.
+ * Hyper keys send Cmd+Ctrl+Opt+Shift + key; hammerspoon/init.lua maps them to actions.
  * ,-----------------------------------------.                    ,-----------------------------------------.
  * |      | 1Pwd |      |      |ShtSel|ShtApp|                    |      |      |      |      |      |      |
  * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
- * |      |      |      |      |      | Teams|                    |      |      |      |      |      |      |
+ * |WinSw |      |      |      |      | Teams|                    |      |      |      |      |      |      |
  * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
- * |      |      | Slack|DtGrip|Firefx|Ghstty|-------.    ,-------|      |      |      |      |      |      |
+ * |      |MicMut| Slack|DtGrip|Firefx|Ghstty|-------.    ,-------|      |      |      |      |      |      |
  * |------+------+------+------+------+------|       |    |       |------+------+------+------+------+------|
  * |      |      |      |VSCode| Cisco|      |-------|    |-------|Notion| Mail |      |      |      |      |
  * `-----------------------------------------/       /     \      \-----------------------------------------'
@@ -138,12 +138,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  *            |      |      |      |      |/       /         \      \ |      |      |      |      |
  *            `----------------------------------'           '------''---------------------------'
  * ShtSel = Cmd+Shift+4 (screenshot selection), ShtApp = Cmd+Shift+5 (screenshot tool)
+ * WinSw = window switcher popup, MicMut = toggle mute on all microphones
  */
   [_LAUNCH] = LAYOUT(
-  XXXXXXX, HYPR(KC_1), XXXXXXX,    XXXXXXX,    LSG(KC_4),  LSG(KC_5),                     XXXXXXX, XXXXXXX,    XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX,
-  XXXXXXX, XXXXXXX,    XXXXXXX,    XXXXXXX,    XXXXXXX,    HYPR(KC_T),                    XXXXXXX, XXXXXXX,    XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX,
-  XXXXXXX, XXXXXXX,    HYPR(KC_S), HYPR(KC_D), HYPR(KC_F), HYPR(KC_G),                    XXXXXXX, XXXXXXX,    XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX,
-  XXXXXXX, XXXXXXX,    XXXXXXX,    HYPR(KC_C), HYPR(KC_V), XXXXXXX,    XXXXXXX, XXXXXXX,  HYPR(KC_N), HYPR(KC_M), XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+  XXXXXXX,      HYPR(KC_1), XXXXXXX,    XXXXXXX,    LSG(KC_4),  LSG(KC_5),                     XXXXXXX, XXXXXXX,    XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX,
+  HYPR(KC_TAB), XXXXXXX,    XXXXXXX,    XXXXXXX,    XXXXXXX,    HYPR(KC_T),                    XXXXXXX, XXXXXXX,    XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX,
+  XXXXXXX,      HYPR(KC_A), HYPR(KC_S), HYPR(KC_D), HYPR(KC_F), HYPR(KC_G),                    XXXXXXX, XXXXXXX,    XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX,
+  XXXXXXX,      XXXXXXX,    XXXXXXX,    HYPR(KC_C), HYPR(KC_V), XXXXXXX,    XXXXXXX, XXXXXXX,  HYPR(KC_N), HYPR(KC_M), XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
                    _______, _______, _______, _______, _______,     _______, _______, _______, _______, _______
   )
 };

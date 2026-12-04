@@ -85,16 +85,18 @@ Notes:
 ## 3. App launcher (hold LOWER + RAISE)
 
 Holding LOWER + RAISE turns on the `_LAUNCH` layer, using QMK's
-[Tri Layer](https://docs.qmk.fm/features/tri_layer). The app keys send
-**Hyper** (Cmd+Ctrl+Opt+Shift) + key. Hammerspoon catches that and opens the app,
-or switches to it if it's already open.
+[Tri Layer](https://docs.qmk.fm/features/tri_layer). Most keys send
+**Hyper** (Cmd+Ctrl+Opt+Shift) + key. Hammerspoon catches that and either opens the app
+(or switches to it if it's already open) or runs the action.
 
 | Key | Action |
 |---|---|
 | `1` | 1Password |
 | `4` | Screenshot of a selection (Cmd+Shift+4, handled by macOS) |
 | `5` | Screenshot toolbar (Cmd+Shift+5, handled by macOS) |
+| `Tab` | Window switcher: a searchable list of all windows, most recent first. The previous window is preselected, so `Tab` then `Enter` jumps back to it. Type to filter by title or app name |
 | `T` | Microsoft Teams |
+| `A` | Mute/unmute all microphones. A 🔇 icon shows in the menu bar while muted (click it to unmute). Mics plugged in while muted are muted too. This is the system mute, which is separate from Teams' own mute button |
 | `S` | Slack |
 | `D` | DataGrip |
 | `F` | Firefox |
@@ -107,7 +109,7 @@ or switches to it if it's already open.
 The key mapping lives in two files that must stay in sync:
 
 - [`keymap.c`](keyboards/sofle/keymaps/odon-mac/keymap.c): the `[_LAUNCH]` layer (`HYPR(KC_x)` keycodes)
-- [`hammerspoon/init.lua`](keyboards/sofle/keymaps/odon-mac/hammerspoon/init.lua): maps each key to an app bundle ID
+- [`hammerspoon/init.lua`](keyboards/sofle/keymaps/odon-mac/hammerspoon/init.lua): maps each key to an app bundle ID or an action
 
 ### Set up Hammerspoon
 
@@ -121,13 +123,17 @@ open -a Hammerspoon
 - The config is a symlink to the file in this repo, so it's versioned with the keymap.
 - `init.lua` makes Hammerspoon start at login (`hs.autoLaunch(true)`) and enables the
   `hs` command-line tool (`require("hs.ipc")`).
-- The launcher doesn't need Accessibility permission, so you can skip that prompt.
+- The window switcher needs **Accessibility** permission to read window titles:
+  System Settings → Privacy & Security → Accessibility → turn on Hammerspoon.
+  Then reload the config (`hs -c 'hs.reload()'`). The app keys and mic mute work without it.
 
-Check that the hotkeys are registered (`✧` means Hyper):
+Check that the hotkeys are registered (`✧` means Hyper) and that Accessibility is granted:
 
 ```sh
 hs -c 'for _,h in ipairs(hs.hotkey.getHotkeys()) do print(h.idx) end'
-# ✧1 ✧C ✧D ✧F ✧G ✧M ✧N ✧S ✧T ✧V
+# ✧1 ✧A ✧C ✧D ✧F ✧G ✧M ✧N ✧S ✧T ✧V ✧TAB
+hs -c 'print(hs.accessibilityState())'
+# true
 ```
 
 ### Example: add Spotify on `P`
@@ -162,6 +168,8 @@ hs -c 'for _,h in ipairs(hs.hotkey.getHotkeys()) do print(h.idx) end'
 | Build fails with `lib/lufa/LUFA/makefile: No such file or directory` | Submodules are missing. Run `qmk git-submodule` |
 | Launcher keys do nothing | Hammerspoon isn't running (`open -a Hammerspoon`) or the config has an error. Open the Hammerspoon Console from the menu bar icon |
 | A launcher key opens nothing | Check the bundle ID with `osascript -e 'id of app "Name"'` |
+| Window switcher shows "Allow Hammerspoon in Accessibility" | Grant Accessibility (see "Set up Hammerspoon"), then reload the config |
+| Mic mute doesn't affect a mic | Some devices (e.g. the iPhone Continuity mic) don't support system mute. Check with `hs -c 'for _,d in ipairs(hs.audiodevice.allInputDevices()) do print(d:name(), d:inputMuted()) end'`, where `nil` means unsupported |
 | Anything else | Run `qmk doctor` |
 
 ## Links
